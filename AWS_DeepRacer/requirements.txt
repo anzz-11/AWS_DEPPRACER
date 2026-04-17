@@ -1,0 +1,42 @@
+# ──────────────────────────────────────────────────────────────────
+#  AWS DeepRacer — Autonomous Obstacle Avoiding Car
+#  Python Dependencies
+#  Install: pip install -r requirements.txt
+# ──────────────────────────────────────────────────────────────────
+
+# ── Core AI / ML ──────────────────────────────────────────────────
+tensorflow>=2.12.0          # CNN training & inference (use tensorflow-lite for edge deploy)
+numpy>=1.23.0               # Array operations and tensor manipulation
+scikit-learn>=1.2.0         # train_test_split, metrics, evaluation
+
+# ── Computer Vision ───────────────────────────────────────────────
+opencv-python>=4.7.0        # Frame capture, resize, display, imwrite
+
+# ── Visualization ─────────────────────────────────────────────────
+matplotlib>=3.7.0           # Training history plots (non-interactive Agg backend)
+
+# ── Hardware Control (PCA9685 I²C PWM — DeepRacer / RPi mode) ────
+adafruit-blinka>=8.20.0             # CircuitPython compatibility layer for Linux SBCs
+adafruit-circuitpython-pca9685>=3.4.0  # PCA9685 16-channel PWM driver (servo + motor)
+adafruit-circuitpython-motor>=3.4.0    # DC motor & servo abstractions over PCA9685
+
+# ── Utilities ─────────────────────────────────────────────────────
+Pillow>=9.5.0               # Image utilities (used internally by some TF ops)
+
+# ──────────────────────────────────────────────────────────────────
+#  NOTES
+#  ─────
+#  • On Raspberry Pi, install via piwheels for pre-compiled ARM wheels:
+#      pip install tensorflow  (piwheels serves TF 2.x ARM builds)
+#
+#  • For DeepRacer (Intel Atom x86_64, Ubuntu 20.04), standard PyPI
+#    wheels work directly — no special flags required.
+#
+#  • For edge inference only (no training on device), replace
+#    tensorflow with tflite-runtime:
+#      pip install tflite-runtime
+#
+#  • adafruit-blinka requires I²C to be enabled on the host:
+#      sudo raspi-config → Interface Options → I2C → Enable
+#      then: export BLINKA_MCP2221=1  (or set BOARD env var)
+# ──────────────────────────────────────────────────────────────────
